@@ -1,0 +1,20 @@
+
+<div class="columns is-gapless">
+    <div class="column is-narrow sidebar-menu">
+        <div id="sidebar-menu">
+            <aside class="menu">
+            {% if sub_menu %}
+                {% include "second_menu.html" %}
+            {% endif %}
+            </aside>
+        </div>
+    </div>
+    <div class="column main-content" id="main-content">
+        <main class="md-main">
+            <section class="md-section">
+                <h1>HTMX Code</h1>
+                <pre><code>&lt;button hx-get="/hello" hx-target="#result"&gt;Say Hello&lt;/button&gt;</code></pre>
+            </section>
+        </main>
+    </div>
+</div>

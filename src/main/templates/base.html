@@ -1,0 +1,47 @@
+{% load static  %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Blog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'css/bulma.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <script src="https://unpkg.com/htmx.org@2.0.6"></script>
+
+    <script src="{% static 'js/javascript.js' %}"></script>
+</head>
+<body>
+    <!-- Topbar Navigation -->
+    <nav class="navbar has-shadow is-fixed-top" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="/" fastClick>
+                    <span class="htmx-logo">My Personal Blog</span>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu"
+                   onclick="document.getElementById('navbarMenu').classList.toggle('is-active'); this.classList.toggle('is-active');">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            {% include "navbar.html" %}
+        </div>
+    </nav>
+    <div class="container" id="main-container">
+        <div class="columns is-gapless">
+            <div class="column main-content" id="main-content">
+                {% if content_template %}
+                    {% include content_template %}
+                {% else %}
+                    {% block content %}{% endblock %}
+                {% endif %}
+            </div>
+        </div>
+
+        {% include 'footer.html' %}
+
+    </div>
+</body>
+</html>

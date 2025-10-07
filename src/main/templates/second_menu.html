@@ -1,0 +1,13 @@
+{% if sub_menu %}
+        <ul class="menu-list">
+            {% for item in sub_menu %}
+                <li>
+                    <a href="{{ item.url }}"
+                       hx-get="{{ item.url }}"
+                       hx-target="#main-content"
+                       hx-push-url="true"
+                       class="{% if request.path == item.url %}is-active{% endif %}">{{ item.label }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+{% endif %}

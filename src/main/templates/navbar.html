@@ -1,0 +1,42 @@
+<div id="navbarMenu" class="navbar-menu">
+    <div class="navbar-start">
+        <a class="navbar-item"
+           href="/about/"
+           hx-get="/about/"
+           hx-target="#main-content"
+           hx-push-url="true"
+           class="{% if request.path|slice:":7" == '/about/' %}is-active{% endif %}"
+            >About</a>
+        <a class="navbar-item"
+           href="/projects/"
+           hx-get="/projects/"
+           hx-target="#main-content"
+           hx-push-url="true"
+           class="{% if request.path|slice:":9" == '/projects' %}is-active{% endif %}"
+            >Side Projects</a>
+        <a class="navbar-item"
+           href="/python/"
+           hx-get="/python/"
+           hx-target="#main-content"
+           hx-push-url="true"
+           class="{% if request.path|slice:":7" == '/python' %}is-active{% endif %}"
+           >Python</a>
+        <a class="navbar-item"
+           href="/htmx/"
+           hx-get="/htmx/"
+           hx-target="#main-content"
+           hx-push-url="true"
+           class="{% if request.path|slice:":5" == '/htmx' %}is-active{% endif %}"
+            >HTMX</a>
+        <a class="navbar-item"
+           href="/writings/"
+           hx-get="/writings/"
+           hx-target="#main-content"
+           hx-push-url="true"
+           class="{% if request.path|slice:":9" == '/writings' %}is-active{% endif %}"
+           >Writings</a>
+    </div>
+    <div class="navbar-end">
+
+    </div>
+</div>
